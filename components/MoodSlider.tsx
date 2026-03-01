@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, PanResponder, Animated } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
+
 import { Colors, Spacing, BorderRadius, Shadows } from '../constants/Theme';
 
 const MOODS = [
@@ -27,22 +28,27 @@ export const MoodSlider = ({ onMoodChange }: { onMoodChange: (index: number) => 
             <View style={styles.sliderContainer}>
                 <View style={styles.track} />
                 {MOODS.map((mood, index) => (
-                    <View key={index} style={[styles.stepContainer, { left: index * stepWidth }]}>
+                    <TouchableOpacity
+                        key={index}
+                        style={[styles.stepContainer, { left: index * stepWidth }]}
+                        onPress={() => handlePress(index)}
+                        activeOpacity={0.7}
+                    >
                         <Text
                             style={[
                                 styles.emoji,
                                 activeIndex === index && styles.activeEmoji
                             ]}
-                            onPress={() => handlePress(index)}
                         >
                             {mood.emoji}
                         </Text>
                         {activeIndex === index && (
                             <Text style={styles.label}>{mood.label}</Text>
                         )}
-                    </View>
+                    </TouchableOpacity>
                 ))}
             </View>
+
         </View>
     );
 };

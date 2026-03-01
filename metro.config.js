@@ -12,4 +12,12 @@ config.cacheStores = [
     }),
 ];
 
+config.resolver = {
+    ...config.resolver,
+    extraNodeModules: {
+        'lodash': path.resolve(__dirname, 'node_modules/lodash'),
+    },
+};
+
 module.exports = config;
+
