@@ -26,7 +26,14 @@ LocaleConfig.defaultLocale = 'tr';
 type UnifiedRecord = (PanasResult | FeedingRecord | JournalNote) & { recordType: 'Panas' | 'Feeding' | 'Journal' };
 
 export default function CalendarScreen() {
-    const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+    const getLocalDateKey = (date: Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
+    const [selectedDate, setSelectedDate] = useState(getLocalDateKey(new Date()));
     const [allRecords, setAllRecords] = useState<Record<string, UnifiedRecord[]>>({});
     const [markedDates, setMarkedDates] = useState<any>({});
 
@@ -39,7 +46,7 @@ export default function CalendarScreen() {
         const marks: any = {};
 
         const addRecord = (item: any, type: 'Panas' | 'Feeding' | 'Journal') => {
-            const dateKey = item.date.split('T')[0];
+            const dateKey = getLocalDateKey(new Date(item.date));
             if (!grouped[dateKey]) grouped[dateKey] = [];
             grouped[dateKey].push({ ...item, recordType: type });
 
@@ -48,7 +55,6 @@ export default function CalendarScreen() {
             }
 
             const dotColor = type === 'Panas' ? Colors.secondary : (type === 'Journal' ? '#F57C00' : Colors.primary);
-            // Sadece farklı tipte bir dot yoksa ekle
             if (!marks[dateKey].dots.find((d: any) => d.color === dotColor)) {
                 marks[dateKey].dots.push({ key: type, color: dotColor });
             }
@@ -58,7 +64,7 @@ export default function CalendarScreen() {
         feeding.forEach(r => addRecord(r, 'Feeding'));
         journal.forEach(r => addRecord(r, 'Journal'));
 
-        // Seçili günü vurgula
+        // Highlight selected day
         if (marks[selectedDate]) {
             marks[selectedDate] = { ...marks[selectedDate], selected: true, selectedColor: Colors.azure, selectedTextColor: Colors.secondary };
         } else {
@@ -112,60 +118,61 @@ export default function CalendarScreen() {
 
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Etkinlik Takvimi</Text>
+            <ScrollView
+                style={{ flex: 1 }}
+                contentContainerStyle={styles.mainScrollContent}
+                showsVerticalScrollIndicator={false}
+            >
+                <Text style={styles.title}>Etkinlik Takvimi</Text>
 
-            <Calendar
-                theme={{
-                    backgroundColor: Colors.background,
-                    calendarBackground: Colors.surface,
-                    textSectionTitleColor: Colors.textSecondary,
-                    selectedDayBackgroundColor: Colors.azure,
-                    selectedDayTextColor: Colors.secondary,
-                    todayTextColor: Colors.secondary,
-                    dayTextColor: Colors.text,
-                    textDisabledColor: Colors.border,
-                    dotColor: Colors.secondary,
-                    monthTextColor: Colors.primary,
-                    indicatorColor: Colors.primary,
-                    textDayFontWeight: '600',
-                    textMonthFontWeight: 'bold',
-                    textDayHeaderFontWeight: '800',
-                    textDayFontSize: 14,
-                    textMonthFontSize: 18,
-                    textDayHeaderFontSize: 12,
-                }}
-                markingType={'multi-dot'}
-                markedDates={markedDates}
-                onDayPress={onDayPress}
-                firstDay={1}
-            />
+                <Calendar
+                    theme={{
+                        backgroundColor: Colors.background,
+                        calendarBackground: Colors.surface,
+                        textSectionTitleColor: Colors.textSecondary,
+                        selectedDayBackgroundColor: Colors.azure,
+                        selectedDayTextColor: Colors.secondary,
+                        todayTextColor: Colors.secondary,
+                        dayTextColor: Colors.text,
+                        textDisabledColor: Colors.border,
+                        dotColor: Colors.secondary,
+                        monthTextColor: Colors.primary,
+                        indicatorColor: Colors.primary,
+                        textDayFontWeight: '600',
+                        textMonthFontWeight: 'bold',
+                        textDayHeaderFontWeight: '800',
+                        textDayFontSize: 14,
+                        textMonthFontSize: 18,
+                        textDayHeaderFontSize: 12,
+                    }}
+                    markingType={'multi-dot'}
+                    markedDates={markedDates}
+                    onDayPress={onDayPress}
+                    firstDay={1}
+                />
 
-            <View style={styles.detailSection}>
-                <View style={styles.sectionHeader}>
-                    <Text style={styles.sectionTitle}>
-                        {new Date(selectedDate).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })}
-                    </Text>
-                    <View style={styles.countBadge}>
-                        <Text style={styles.countText}>{dayRecords.length} Kayıt</Text>
+                <View style={styles.detailSection}>
+                    <View style={styles.sectionHeader}>
+                        <Text style={styles.sectionTitle}>
+                            {new Date(selectedDate).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })}
+                        </Text>
+                        <View style={styles.countBadge}>
+                            <Text style={styles.countText}>{dayRecords.length} Kayıt</Text>
+                        </View>
+                    </View>
+
+                    <View style={styles.recordListContainer}>
+                        {dayRecords.length === 0 ? (
+                            <View style={styles.emptyContainer}>
+                                <Ionicons name="calendar-outline" size={48} color={Colors.border} />
+                                <Text style={styles.emptyText}>Bu güne ait kayıt bulunmamaktadır.</Text>
+                            </View>
+                        ) : (
+                            dayRecords.map(renderRecord)
+                        )}
                     </View>
                 </View>
-
-                <ScrollView
-                    style={styles.recordList}
-                    contentContainerStyle={styles.scrollContent}
-                    showsVerticalScrollIndicator={true}
-                >
-                    {dayRecords.length === 0 ? (
-                        <View style={styles.emptyContainer}>
-                            <Ionicons name="calendar-outline" size={48} color={Colors.border} />
-                            <Text style={styles.emptyText}>Bu güne ait kayıt bulunmamaktadır.</Text>
-                        </View>
-                    ) : (
-                        dayRecords.map(renderRecord)
-                    )}
-                </ScrollView>
-
-            </View>
+            </ScrollView>
         </View>
     );
 }
@@ -176,6 +183,9 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.background,
         paddingTop: 60,
     },
+    mainScrollContent: {
+        paddingBottom: 110,
+    },
     title: {
         fontSize: 28,
         fontWeight: '800',
@@ -184,7 +194,6 @@ const styles = StyleSheet.create({
         marginBottom: Spacing.md,
     },
     detailSection: {
-        flex: 1,
         backgroundColor: Colors.surface,
         marginTop: Spacing.lg,
         borderTopLeftRadius: BorderRadius.xl,
@@ -193,7 +202,6 @@ const styles = StyleSheet.create({
         ...Shadows.medium,
         minHeight: 300,
     },
-
     sectionHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
@@ -216,13 +224,9 @@ const styles = StyleSheet.create({
         fontWeight: '700',
         color: Colors.secondary,
     },
-    recordList: {
-        flex: 1,
+    recordListContainer: {
+        // No longer a ScrollView, just a container
     },
-    scrollContent: {
-        paddingBottom: 40,
-    },
-
     recordCard: {
         flexDirection: 'row',
         alignItems: 'center',
