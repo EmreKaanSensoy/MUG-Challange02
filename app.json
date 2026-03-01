@@ -1,0 +1,32 @@
+{
+    "expo": {
+        "name": "MUG-Challenge02",
+        "slug": "mug-challenge-02",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "userInterfaceStyle": "light",
+        "assetBundlePatterns": [
+            "**/*"
+        ],
+        "ios": {
+            "supportsTablet": true,
+            "bundleIdentifier": "com.anonymous.mug-challenge-02"
+        },
+        "android": {
+            "package": "com.anonymous.mug-challenge-02"
+        },
+        "plugins": [
+            "expo-router"
+        ],
+        "scheme": "mug-challenge-02",
+        "newArchEnabled": true,
+        "platforms": [
+            "ios",
+            "android",
+            "web"
+        ],
+        "web": {
+            "bundler": "metro"
+        }
+    }
+}

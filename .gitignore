@@ -1,0 +1,13 @@
+node_modules
+.expo
+.next
+dist
+*.log
+.DS_Store
+expo_error.txt
+expo_full_error.txt
+expo_utf8.txt
+expo_error_utf8.txt
+expo_error_v51.txt
+expo_error_metro.txt
+expo_error_cache.txt
