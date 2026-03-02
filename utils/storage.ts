@@ -167,5 +167,29 @@ export const clearJournalNotes = async () => {
     }
 };
 
+const USER_INFO_KEY = '@user_info';
 
+export interface UserInfo {
+    babyName: string;
+    motherName: string;
+}
 
+export const saveUserInfo = async (info: UserInfo) => {
+    try {
+        await AsyncStorage.setItem(USER_INFO_KEY, JSON.stringify(info));
+        return true;
+    } catch (error) {
+        console.error('Error saving user info:', error);
+        return false;
+    }
+};
+
+export const getUserInfo = async (): Promise<UserInfo | null> => {
+    try {
+        const info = await AsyncStorage.getItem(USER_INFO_KEY);
+        return info ? JSON.parse(info) : null;
+    } catch (error) {
+        console.error('Error fetching user info:', error);
+        return null;
+    }
+};
