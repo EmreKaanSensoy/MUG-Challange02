@@ -39,6 +39,18 @@ Uygulama, **Material 3** ve **iOS Human Interface Guidelines** prensiplerinden i
 - **İkonlar:** @expo/vector-icons (Ionicons)
 - **UI Kontrolleri:** @react-native-community/slider
 
+## 📺 Tanıtım Videosu
+
+Uygulamanın kullanım özelliklerini ve arayüzünü aşağıdaki videodan izleyebilirsiniz:
+
+[Tanıtım Videosunu İzle (YouTube Shorts)](https://youtube.com/shorts/SREXp2dw0hc?si=Kb8hCAHNEGFClJJs)
+
+## 📦 APK Dosyası
+
+Uygulamanın kurulabilir Android paketine (APK) aşağıdaki yoldan ulaşabilirsiniz:
+
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
 ## 🚀 Başlangıç
 
 Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin:

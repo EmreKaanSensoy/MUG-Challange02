@@ -13,7 +13,7 @@
             "bundleIdentifier": "com.anonymous.mug-challenge-02"
         },
         "android": {
-            "package": "com.anonymous.mug-challenge-02"
+            "package": "com.anonymous.mugchallenge02"
         },
         "plugins": [
             "expo-router"
